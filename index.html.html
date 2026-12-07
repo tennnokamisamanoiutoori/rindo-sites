@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="家庭教師りんどうは、中学生を対象とした訪問型の家庭教師サービスです。一人ひとりの理解度に合わせた授業で、定期テスト対策と学習習慣づくりをサポートします。">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>家庭教師りんどう｜一人ひとりに、わかる喜びを。</title>
+  <style>
+    :root {
+      --green: #244c40;
+      --green-2: #426b5b;
+      --sage: #e8eee7;
+      --pale: #f7f8f4;
+      --cream: #f0eee5;
+      --ink: #202c27;
+      --muted: #68756e;
+      --line: #dce3dc;
+      --white: #fff;
+      --gold: #c59a54;
+      --shadow: 0 18px 55px rgba(31, 60, 48, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--pale);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.85; letter-spacing: .025em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .header {
+      position: sticky; top: 0; z-index: 20; background: rgba(247,248,244,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(220,227,220,.8);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--green); font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid #9daf9f; border-radius: 50% 50% 50% 8px; display: grid; place-items: center; transform: rotate(-8deg); font-family: Georgia, serif; font-size: 20px; }
+    .brand-mark span { transform: rotate(8deg); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-size: 13px; color: #53635a; }
+    .nav-links a:hover { color: var(--green-2); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--green); color: white; font-weight: 700; transition: .2s ease; }
+    .nav-cta { padding: 10px 19px; font-size: 13px; white-space: nowrap; }
+    .nav-cta:hover, .button:hover { background: #18392f; transform: translateY(-2px); }
+    .hero { position: relative; overflow: hidden; padding: 84px 0 88px; background: linear-gradient(115deg, #f7f8f4 0%, #f1f4ed 58%, #e8eee7 100%); }
+    .hero:before, .hero:after { content: ""; position: absolute; border: 1px solid rgba(66,107,91,.13); border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 470px; height: 470px; right: -110px; top: -190px; }
+    .hero:after { width: 330px; height: 330px; right: -35px; top: -120px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--green-2); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 { margin: 20px 0 20px; color: var(--green); font-size: clamp(37px, 5.3vw, 64px); line-height: 1.35; letter-spacing: .055em; font-weight: 800; }
+    h1 span { display: block; font-family: Georgia, "Yu Mincho", serif; font-size: .56em; letter-spacing: .12em; font-weight: 500; margin-bottom: 10px; color: #687e70; }
+    .hero-copy { max-width: 530px; color: #58675f; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .button { min-height: 52px; padding: 0 26px; gap: 12px; box-shadow: 0 9px 22px rgba(36,76,64,.16); }
+    .button.secondary { background: transparent; border: 1px solid #b8c7ba; color: var(--green); box-shadow: none; }
+    .button.secondary:hover { background: white; }
+    .small-note { margin-top: 14px; color: #7a867e; font-size: 11px; }
+    .hero-art { min-height: 380px; position: relative; display: grid; place-items: center; }
+    .art-circle { width: min(100%, 390px); aspect-ratio: 1; border-radius: 50%; background: #e2eae0; position: relative; display: grid; place-items: center; }
+    .art-circle:before { content: ""; position: absolute; inset: 25px; border: 1px solid rgba(66,107,91,.24); border-radius: 50%; }
+    .book { position: relative; width: 205px; height: 150px; filter: drop-shadow(0 20px 18px rgba(36,76,64,.13)); transform: rotate(-7deg); }
+    .book:before, .book:after { content: ""; position: absolute; bottom: 0; width: 50%; height: 100%; background: #fffdf7; border: 1px solid #cbd7ca; }
+    .book:before { left: 0; border-radius: 8px 3px 3px 8px; transform: skewY(5deg); }
+    .book:after { right: 0; border-radius: 3px 8px 8px 3px; transform: skewY(-5deg); }
+    .book-line { position: absolute; z-index: 1; left: 22px; right: 22px; top: 45px; height: 1px; background: #cbd7ca; box-shadow: 0 17px #cbd7ca, 0 34px #cbd7ca; }
+    .book-spine { position: absolute; z-index: 2; left: 50%; top: 4px; bottom: 0; width: 2px; background: #b9c9ba; }
+    .leaf { position: absolute; width: 70px; height: 34px; border-radius: 100% 0 100% 0; background: #8ba58f; opacity: .9; }
+    .leaf.one { top: 46px; right: 35px; transform: rotate(-28deg); }
+    .leaf.two { bottom: 53px; left: 27px; transform: rotate(35deg) scale(.8); background: #b2c3a8; }
+    .art-caption { position: absolute; right: 0; bottom: 25px; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 13px 18px; color: var(--green); font-size: 12px; font-weight: 700; box-shadow: var(--shadow); }
+    .art-caption strong { display: block; font-family: Georgia, serif; font-size: 22px; font-weight: 500; }
+    .trust-strip { background: white; border-bottom: 1px solid var(--line); }
+    .trust-items { display: grid; grid-template-columns: repeat(3,1fr); padding: 22px 0; }
+    .trust-item { text-align: center; padding: 4px 12px; border-right: 1px solid var(--line); }
+    .trust-item:last-child { border: 0; }
+    .trust-item strong { display: block; color: var(--green); font-size: 15px; }
+    .trust-item span { color: var(--muted); font-size: 11px; }
+    section { padding: 86px 0; }
+    .section-head { text-align: center; margin: 0 auto 45px; max-width: 650px; }
+    .section-kicker { color: var(--green-2); font-size: 11px; letter-spacing: .2em; font-weight: 800; }
+    h2 { margin: 9px 0 12px; color: var(--green); font-size: clamp(27px, 3vw, 37px); line-height: 1.45; letter-spacing: .06em; }
+    .section-head p { color: var(--muted); font-size: 14px; margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 27px 25px 29px; box-shadow: 0 8px 30px rgba(31,60,48,.035); }
+    .feature-no { color: #9caf9e; font-family: Georgia,serif; font-size: 29px; }
+    .feature h3 { color: var(--green); font-size: 17px; margin: 9px 0; }
+    .feature p { color: var(--muted); font-size: 13px; margin: 0; }
+    .format-section { background: #edf2eb; }
+    .format-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 58px; align-items: center; }
+    .format-intro h2 { text-align: left; }
+    .format-intro p { color: var(--muted); font-size: 14px; }
+    .format-list { background: white; border-radius: 18px; padding: 12px 30px; border: 1px solid #dfe7dd; }
+    .format-row { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .format-row:last-child { border: 0; }
+    .format-row span { color: var(--muted); }
+    .format-row strong { color: var(--green); text-align: right; }
+    .tutors { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
+    .tutor { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: grid; grid-template-columns: 82px 1fr; gap: 22px; align-items: start; }
+    .avatar { width: 82px; height: 82px; border-radius: 50%; background: var(--sage); display: grid; place-items: center; color: var(--green); font-family: Georgia,serif; font-size: 30px; border: 1px solid #d5e0d4; }
+    .tutor h3 { margin: 0 0 4px; color: var(--green); font-size: 20px; }
+    .subject { display: inline-block; margin-bottom: 12px; color: #64806e; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .tutor p { margin: 0; color: var(--muted); font-size: 13px; }
+    .pricing-section { background: #f1f0e9; }
+    .price-card { max-width: 760px; margin: auto; background: white; border: 1px solid #e0e3d9; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+    .price-main { padding: 34px 42px; text-align: center; background: #f9faf6; }
+    .price-label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .price { margin: 5px 0 0; color: var(--green); font-size: clamp(40px, 6vw, 54px); font-weight: 800; letter-spacing: -.03em; }
+    .price small { font-size: 15px; font-weight: 600; }
+    .price-sub { color: var(--muted); font-size: 12px; }
+    .price-details { display: grid; grid-template-columns: repeat(3,1fr); padding: 22px 30px; }
+    .price-detail { text-align: center; border-right: 1px solid var(--line); }
+    .price-detail:last-child { border: 0; }
+    .price-detail span { display: block; color: var(--muted); font-size: 11px; }
+    .price-detail strong { color: var(--green); font-size: 16px; }
+    .price-foot { padding: 0 34px 28px; color: var(--muted); font-size: 11px; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .benefit { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 23px 25px; }
+    .benefit h3 { margin: 0 0 7px; color: var(--green); font-size: 16px; }
+    .benefit p { margin: 0; color: var(--muted); font-size: 12px; }
+    .benefit strong { color: var(--green); }
+    .test-section { padding-top: 78px; }
+    .test-panel { background: var(--green); color: white; border-radius: 22px; padding: 42px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+    .test-panel .section-kicker { color: #c4d4c4; }
+    .test-panel h2 { color: white; text-align: left; margin-bottom: 8px; }
+    .test-panel p { color: #d6e0d8; font-size: 13px; margin: 0; }
+    .test-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .test-list span { border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #f1f5ef; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; counter-reset: step; }
+    .step { position: relative; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; counter-increment: step; }
+    .step:before { content: "0" counter(step); display: block; color: #8da38f; font-family: Georgia,serif; font-size: 24px; margin-bottom: 8px; }
+    .step strong { display: block; color: var(--green); font-size: 14px; }
+    .step span { color: var(--muted); font-size: 11px; }
+    .contact { background: #e9efe8; padding: 78px 0; }
+    .contact-inner { text-align: center; max-width: 680px; margin: auto; }
+    .contact-inner p { color: var(--muted); font-size: 14px; }
+    .email { display: inline-block; margin: 14px 0 24px; color: var(--green); font-size: clamp(17px, 3vw, 23px); font-weight: 800; border-bottom: 1px solid #9eb2a1; }
+    footer { padding: 25px 0; background: #203f35; color: #dce7dd; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-brand { font-size: 14px; font-weight: 800; letter-spacing: .1em; }
+    @media (max-width: 800px) {
+      .nav { min-height: 66px; }
+      .nav-links { display: none; }
+      .hero { padding: 58px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-art { min-height: 280px; }
+      .art-circle { width: 270px; }
+      .book { transform: scale(.82) rotate(-7deg); }
+      .art-caption { right: 5%; bottom: 2px; }
+      section { padding: 66px 0; }
+      .features { grid-template-columns: 1fr; }
+      .format-grid { grid-template-columns: 1fr; gap: 24px; }
+      .tutors { grid-template-columns: 1fr; }
+      .test-panel { grid-template-columns: 1fr; padding: 32px 25px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .brand { font-size: 14px; }
+      .nav-cta { padding: 9px 13px; font-size: 11px; }
+      h1 { font-size: 39px; }
+      .hero-copy { font-size: 13px; }
+      .trust-items { grid-template-columns: 1fr; gap: 12px; padding: 17px 0; }
+      .trust-item { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+      .trust-item:last-child { border: 0; padding-bottom: 0; }
+      .tutor { grid-template-columns: 58px 1fr; gap: 15px; padding: 22px 18px; }
+      .avatar { width: 58px; height: 58px; font-size: 23px; }
+      .price-main { padding: 27px 18px; }
+      .price-details { padding: 18px 10px; }
+      .price-detail strong { font-size: 13px; }
+      .price-detail span { font-size: 10px; }
+      .price-foot { padding: 0 20px 23px; }
+      .benefits { grid-template-columns: 1fr; }
+      .test-list { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .format-row { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="家庭教師りんどう トップ">
+        <span class="brand-mark"><span>り</span></span>
+        <span>家庭教師りんどう</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#policy">指導方針</a>
+        <a href="#style">授業について</a>
+        <a href="#tutors">講師紹介</a>
+        <a href="#price">料金</a>
+      </nav>
+      <a class="nav-cta" href="#contact">お問い合わせ <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Private tutoring for junior high school students</div>
+          <h1><span>一人ひとりに、</span>わかる喜びを。</h1>
+          <p class="hero-copy">「解けた」で終わらず、「なぜそうなるのか」まで。家庭教師りんどうは、現役大学生講師が生徒一人ひとりの理解度に寄り添い、学ぶ楽しさと自ら考える力を育てる家庭教師サービスです。</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">まずはお問い合わせ <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#price">料金を見る</a>
+          </div>
+          <div class="small-note">中学1年生〜中学3年生 ／ ご自宅での個別指導</div>
+        </div>
+        <div class="hero-art" aria-label="本をモチーフにしたイラスト">
+          <div class="art-circle">
+            <span class="leaf one"></span><span class="leaf two"></span>
+            <div class="book"><span class="book-line"></span><span class="book-spine"></span></div>
+          </div>
+          <div class="art-caption"><strong>Learn with joy.</strong>学ぶことを、前向きに。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <div class="trust-item"><strong>中学生対象</strong><span>中学1年生〜3年生</span></div>
+        <div class="trust-item"><strong>5教科に対応</strong><span>国語・数学・英語・理科・社会</span></div>
+        <div class="trust-item"><strong>ご自宅で個別指導</strong><span>講師1名に生徒1名または2名</span></div>
+      </div>
+    </div>
+
+    <section id="policy">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">OUR APPROACH</div>
+          <h2>学び方から、一緒に整える。</h2>
+          <p>目の前の問題だけでなく、これからの学習につながる理解を大切にします。</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-no">01</div>
+            <h3>定期試験を見据えた学習</h3>
+            <p>学校の授業進度や試験範囲を意識し、日々の理解を積み重ねながら定期試験に備えます。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-no">02</div>
+            <h3>理解度に合わせた個別指導</h3>
+            <p>生徒の理解度に合わせて授業を進め、つまずいた箇所を一つずつ確認します。</p>
+          </article>
+          <article class="feature">
+            <div class="feature-no">03</div>
+            <h3>学習習慣づくりのサポート</h3>
+            <p>家庭学習の進め方や復習の方法も一緒に考え、授業以外の学びも支えます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="format-section" id="style">
+      <div class="container format-grid">
+        <div class="format-intro">
+          <div class="section-kicker">LESSON STYLE</div>
+          <h2>いつもの場所で、<br>自分のペースで。</h2>
+          <p>学校の授業内容の理解から定期試験対策まで、ご自宅で落ち着いて学べる環境の中、一人ひとりに合わせて指導します。</p>
+        </div>
+        <div class="format-list">
+          <div class="format-row"><span>対象学年</span><strong>中学1年生〜中学3年生</strong></div>
+          <div class="format-row"><span>指導科目</span><strong>国語・数学・英語・理科・社会</strong></div>
+          <div class="format-row"><span>授業形式</span><strong>講師1名：生徒1名 または 2名</strong></div>
+          <div class="format-row"><span>授業場所</span><strong>生徒のご自宅</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutors">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">OUR TUTORS</div>
+          <h2>講師紹介</h2>
+          <p>それぞれの得意分野や個性を活かし、生徒の「知りたい」に向き合います。</p>
+        </div>
+        <div class="tutors">
+          <article class="tutor">
+            <div class="avatar" aria-hidden="true">拓</div>
+            <div>
+              <h3>赤岩 拓門</h3>
+              <span class="subject">担当科目：社会・英語</span>
+              <p>授業を通じて本質的に教えることで、生徒さんが単に問題を「解ける」だけでなく、「分かる」というレベルになるよう目指します。</p>
+            </div>
+          </article>
+          <article class="tutor">
+            <div class="avatar" aria-hidden="true">夏</div>
+            <div>
+              <h3>島岡 夏樹</h3>
+              <span class="subject">担当科目：国語・理科・数学</span>
+              <p>雑学好きという特徴を活かし、授業内容だけでなく、生徒さんが興味を持ったことにも幅広く触れながら、楽しく学べる授業を目指します。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="price">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">TUITION</div>
+          <h2>わかりやすい料金体系</h2>
+          <p>基本となる授業プランと、継続利用・ご紹介に関する特典をご案内します。</p>
+        </div>
+        <div class="price-card">
+          <div class="price-main">
+            <div class="price-label">通常授業料 ／ 1教科・週1回</div>
+            <div class="price">16,000<small>円／月</small></div>
+            <div class="price-sub">1回80分の授業</div>
+          </div>
+          <div class="price-details">
+            <div class="price-detail"><span>授業頻度</span><strong>週1回</strong></div>
+            <div class="price-detail"><span>授業時間</span><strong>80分</strong></div>
+            <div class="price-detail"><span>入会金</span><strong>30,000円</strong></div>
+          </div>
+          <div class="price-foot">※複数教科の受講や1対2の授業形式については、別途お問い合わせください。<br>※交通費・教材費等が発生する場合は、事前にご説明します。</div>
+        </div>
+        <div class="benefits">
+          <article class="benefit">
+            <h3>兄弟姉妹割引</h3>
+            <p>兄弟姉妹でご利用の場合、<strong>利用者1人につき毎月1,000円割引</strong>。それぞれが継続して利用する限り、毎月適用します。</p>
+          </article>
+          <article class="benefit">
+            <h3>友人紹介キャンペーン</h3>
+            <p>ご紹介いただいた方が新規にご入会された場合、<strong>紹介者にQUOカード10,000円分</strong>をプレゼントします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="test-section">
+      <div class="container">
+        <div class="test-panel">
+          <div>
+            <div class="section-kicker">TEST PREPARATION</div>
+            <h2>定期テスト前も、<br>必要な対策を。</h2>
+            <p>ご希望に応じて、テスト前に通常より授業日数を増やすことが可能です。お子さまの状況に合わせて、必要な内容を確認します。</p>
+          </div>
+          <div class="test-list">
+            <span>テスト範囲の総復習</span>
+            <span>苦手分野の重点対策</span>
+            <span>問題演習・解説</span>
+            <span>試験直前の最終確認</span>
+          </div>
+          <p style="grid-column:1/-1;font-size:11px;color:#c8d7cc;">※通常授業に追加する形で実施し、追加分については別途料金をいただきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">HOW TO START</div>
+          <h2>ご利用開始までの流れ</h2>
+          <p>ご不明な点やご要望は、契約前にお気軽にご相談ください。</p>
+        </div>
+        <div class="steps">
+          <div class="step"><strong>お問い合わせ</strong><span>メールにてご連絡ください。</span></div>
+          <div class="step"><strong>面談・学習状況の確認</strong><span>保護者の方とお話しし、状況を確認します。</span></div>
+          <div class="step"><strong>指導内容・料金の確認</strong><span>内容や料金についてご説明します。</span></div>
+          <div class="step"><strong>契約手続き</strong><span>内容をご確認のうえ、お手続きします。</span></div>
+          <div class="step"><strong>授業開始</strong><span>一人ひとりに合わせた指導を始めます。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div class="section-kicker">CONTACT</div>
+        <h2>まずは、お気軽にご相談ください。</h2>
+        <p>指導内容や料金、ご家庭での学習についてなど、ご不明な点がございましたらメールにてお問い合わせください。</p>
+        <a class="email" href="mailto:rindo.studying@gmail.com">rindo.studying@gmail.com</a><br>
+        <a class="button" href="mailto:rindo.studying@gmail.com?subject=%E5%AE%B6%E5%BA%AD%E6%95%99%E5%B8%AB%E3%82%8A%E3%82%93%E3%81%A9%E3%81%86%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールで問い合わせる <span aria-hidden="true">→</span></a>
+        <p class="small-note">家庭教師りんどう<br>一人ひとりに、わかる喜びを。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">家庭教師りんどう</div>
+      <div>© 家庭教師りんどう</div>
+    </div>
+  </footer>
+</body>
+</html>
